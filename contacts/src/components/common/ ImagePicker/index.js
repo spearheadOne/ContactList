@@ -41,7 +41,7 @@ const ImagePicker = React.forwardRef(({ onFileSelected }, ref) => {
             ref={ref}
             height={300}
             openDuration={250}
-            closeOnDragDown
+            draggable
             customStyles={{
                 container: {
                     borderTopRightRadius: 20,

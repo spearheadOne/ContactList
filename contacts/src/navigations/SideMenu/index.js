@@ -1,8 +1,9 @@
-import { View, Text, SafeAreaView, Image, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, Image, TouchableOpacity, Alert } from 'react-native';
 import React from 'react';
 import Container from '../../components/common/Container';
 import styles from './styles';
-import { SETTINGS } from '../../constants/routeNames';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { HOME, SETTINGS } from '../../constants/routeNames';
 import logout from '../../context/actions/auth/logout';
 import Icon from '../../components/common/Icon';
 
@@ -25,7 +26,7 @@ const SideMenu = ({ navigation, authDispatch }) => {
     };
 
     const handleSettings = () => {
-        navigation.navigate(SETTINGS);
+        navigation.navigate(HOME, {screen: SETTINGS});
     }
 
     const menuItems = [

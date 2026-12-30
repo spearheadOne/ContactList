@@ -4,7 +4,7 @@ import styles from './styles'
 import Input from '../common/Input'
 import Container from '../common/Container'
 import CustomButton from '../common/CustomButton'
-import CountryPicker from 'react-native-country-picker-modal'
+import CountryPicker from './CountryPicker'
 import { DEFAULT_IMAGE } from '../../constants/general'
 import colors from '../../assets/themes/colors'
 import ImagePicker from '../common/ ImagePicker'
@@ -42,18 +42,10 @@ const CreateComponent = ({ onChangeText, form, onSubmit, setForm, loading, error
                         onChangeText({ name: 'lastName', value: value })
                     }} />
                 <Input icon={<CountryPicker
-                    countryCode={form.countryCode || undefined}
-                    withFlag
-                    withFilter
-                    withCountryNameButton={false}
-                    withCallingCode
-                    withCallingCodeButton
-                    withEmoji
-                    onSelect={(val) => {
-                        const phoneCode = val.callingCode[0];
-                        const cCode = val.cca2;
-                        setForm({ ...form, countryCode: cCode, phoneCode });
-                    }}
+                    code={form.phoneCode}
+                    onSelect={(countryCode, phoneCode) =>
+                        setForm({ ...form, countryCode, phoneCode })
+                    }
                 />}
                     iconPosition='left'
                     onChangeText={(value) => {

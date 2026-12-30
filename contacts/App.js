@@ -1,28 +1,17 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- * @flow strict-local
- */
-
 import React from 'react';
-import 'react-native-gesture-handler';
+import {GestureHandlerRootView} from 'react-native-gesture-handler';
+import {SafeAreaProvider} from 'react-native-safe-area-context';
 import GlobalProvider from './src/context/Provider';
 import AppNavContainer from './src/navigations';
 
-
-const App = () => {
-
+export default function App() {
   return (
-
-     <GlobalProvider>
-      <AppNavContainer/>
-     </GlobalProvider>
-   
+    <GestureHandlerRootView style={{flex: 1}}>
+      <SafeAreaProvider>
+        <GlobalProvider>
+          <AppNavContainer />
+        </GlobalProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
-};
-
-
-
-export default App;
+}

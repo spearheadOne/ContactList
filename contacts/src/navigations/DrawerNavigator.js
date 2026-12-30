@@ -17,7 +17,7 @@ const DrawerNavigator = () => {
   const { authDispatch } = React.useContext(GlobalContext);
 
   return (
-    <Drawer.Navigator drawerType='slide' drawerContent={({ navigation }) => getDrawerContent(navigation, authDispatch)}>
+    <Drawer.Navigator screenOptions={{drawerType: 'slide'}} drawerContent={({ navigation }) => getDrawerContent(navigation, authDispatch)}>
       <Drawer.Screen name={HOME} component={HomeNavigator} options={{ headerShown: false }}></Drawer.Screen>
     </Drawer.Navigator>
   );
