@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.abondar.experimental.contactlist.backend.account.AccountMapper">
+    <insert id="insertIfAbsent" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        INSERT INTO accounts (subject, first_name, last_name)
+        VALUES (#{subject}, #{firstName}, #{lastName})
+        ON CONFLICT (subject) DO NOTHING;
+    </insert>
+
+    <select id="findBySubject" resultType="org.abondar.experimental.contactlist.backend.account.Account">
+        SELECT * FROM accounts
+        WHERE subject = #{subject}
+    </select>
+
+    <update id="update" parameterType="org.abondar.experimental.contactlist.backend.account.Account">
+        UPDATE accounts
+        SET first_name = #{firstName}, last_name = #{lastName}, updated_at = CURRENT_TIMESTAMP
+        WHERE subject = #{subject}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM accounts
+        WHERE subject = #{subject}
+    </delete>
+
+</mapper>

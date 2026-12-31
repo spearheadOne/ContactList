@@ -5,6 +5,7 @@ plugins {
     kotlin("plugin.spring") version "2.3.10"
     id("org.springframework.boot") version "4.0.2"
     id("io.spring.dependency-management") version "1.1.7"
+    kotlin("kapt") version "2.3.10"
 }
 
 
@@ -45,10 +46,11 @@ dependencies {
     testImplementation("org.mockito.kotlin:mockito-kotlin:5.2.1")
 
     testImplementation(platform("org.testcontainers:testcontainers-bom:2.0.2"))
-    testImplementation("org.testcontainers:testcontainers-qdrant")
+    testImplementation("org.testcontainers:testcontainers-junit-jupiter")
     testImplementation("org.testcontainers:testcontainers-postgresql")
 
-    annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
+    kapt("org.springframework.boot:spring-boot-configuration-processor")
+    testImplementation(kotlin("test"))
 }
 
 tasks.jar {
