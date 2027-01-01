@@ -1,0 +1,70 @@
+### Types
+
+scalar DateTime
+
+type Account {
+    id: ID!
+    firstName: String!
+    lastName: String!
+    createdAt: DateTime!
+    updatedAt: DateTime!
+}
+
+type Contact {
+    id: ID!
+    firstName: String!
+    lastName: String!
+    dialingCode: String!
+    phoneNumber: String!
+    pictureUrl: String
+    favorite: Boolean!
+    createdAt: DateTime!
+    updatedAt: DateTime!
+}
+
+### Inputs
+input AccountInput {
+    firstName: String!
+    lastName: String!
+}
+
+input CreateContactInput {
+    firstName: String!
+    lastName: String! = ""
+    dialingCode: String!
+    phoneNumber: String!
+    pictureUrl: String
+    favorite: Boolean! = false
+}
+
+input UpdateContactInput {
+    firstName: String
+    lastName: String
+    dialingCode: String
+    phoneNumber: String
+    pictureUrl: String
+    favorite: Boolean
+}
+
+
+### Queries
+type Query {
+    me: Account!
+    contacts: [Contact!]!
+    contact(id: ID!): Contact
+}
+
+### Mutations
+type Mutation {
+    updateAccount(input: AccountInput): Account!
+
+    deleteAccount: Boolean!
+
+    createContact(input: CreateContactInput!): Contact!
+
+    updateContact(id: ID! input: UpdateContactInput!): Contact!
+
+    deleteContact(id: ID!): ID!
+
+    setContactFavorite(id: ID!favorite: Boolean!): Contact!
+}

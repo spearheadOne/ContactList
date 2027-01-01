@@ -27,12 +27,14 @@ repositories {
 
 dependencies {
     val mybatisVersion = "4.0.1"
+    val graphqlScalarVersion = "24.1"
 
     implementation("org.springframework.boot:spring-boot-starter-actuator")
     implementation("org.springframework.boot:spring-boot-starter-graphql")
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.springframework.boot:spring-boot-starter-liquibase")
     implementation("org.mybatis.spring.boot:mybatis-spring-boot-starter:$mybatisVersion")
+    implementation("com.graphql-java:graphql-java-extended-scalars:$graphqlScalarVersion")
 
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("tools.jackson.module:jackson-module-kotlin")

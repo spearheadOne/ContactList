@@ -13,6 +13,10 @@ spring:
     enabled: true
     change-log: classpath:db/changelog/changelog-master.yaml
 
+  graphql:
+    graphiql:
+      enabled: true
+
 mybatis:
   type-handlers-package: org.abondar.experimental.contactlist.backend.mybatis
   mapper-locations: classpath:mapper/**/*.xml
