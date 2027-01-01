@@ -2,7 +2,7 @@ spring:
   application:
     name: ContactList-backend
   main:
-    banner-mode: "console"
+    banner-mode: "off"
   datasource:
     driver-class-name: org.postgresql.Driver
     url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/contact_db}
@@ -16,6 +16,24 @@ spring:
   graphql:
     graphiql:
       enabled: true
+
+logging:
+  level:
+    root: INFO
+    org.abondar.experimental.contactlist.backend: ${APP_LOG_LEVEL:INFO}
+    # MyBatis DEBUG logs include bound values such as names and phone numbers.
+    org.abondar.experimental.contactlist.backend.account.AccountMapper: INFO
+    org.abondar.experimental.contactlist.backend.contact.ContactMapper: INFO
+  structured:
+    format:
+      console: ecs
+      file: ecs
+  # Set LOGGING_FILE_NAME to enable file logging alongside the console.
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 7
+      total-size-cap: 100MB
 
 mybatis:
   type-handlers-package: org.abondar.experimental.contactlist.backend.mybatis
